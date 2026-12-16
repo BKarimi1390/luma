@@ -6,6 +6,22 @@ Made By Benyamin Karimi
 
 لوما پخش‌کنندهٔ موسیقی آفلاین با رابط فارسی و انگلیسی است. فایل‌ها با انتخاب کاربر از دستگاه خوانده می‌شوند و کتابخانه روی همان دستگاه می‌ماند. لوما ۲۴ پوسته، پنج حالت نمایش موج صدا، اکولایزر و پشتیبانی از متن زمان‌بندی‌شدهٔ LRC دارد.
 
+## [دانلود لوما ۲.۲.۰](https://github.com/BKarimi1390/luma/releases/tag/v2.2.0)
+
+برای دانلود از این مخزن خصوصی، با حسابی وارد گیت‌هاب شوید که به مخزن دسترسی دارد.
+
+| نسخه | دانلود |
+| --- | --- |
+| ویندوز ۶۴ بیتی | [اجرای مستقیم EXE](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma.exe) · [فایل ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Windows-x64.zip) |
+| اوبونتو و دبیان ۶۴ بیتی | [بستهٔ نصب DEB](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Linux-amd64.deb) |
+| لینوکس x64 | [برنامه و اسکریپت نصب ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Linux-x64.zip) |
+| اندروید ۸ به بالا | [بستهٔ آزمایشی APK](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Android.apk) |
+| مرورگر دسکتاپ | [نسخهٔ آفلاین ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Offline.zip) · [فایل HTML](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Offline.html) |
+| سایت و وب‌اپ آیفون و آیپد | [بستهٔ cPanel](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-cPanel.zip) · [راهنمای فارسی](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-cPanel-Guide.txt) |
+| سورس کد | [دانلود سورس ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Source.zip) · [مشاهدهٔ کد در گیت‌هاب](https://github.com/BKarimi1390/luma/tree/v2.2.0) |
+| بستهٔ کامل | [سورس، برنامه‌ها و سایت در یک ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Complete.zip) |
+| فایل‌های جانبی | [آیکون ویندوز](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma.ico) · [مقادیر SHA-256](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/SHA256SUMS.txt) |
+
 ![نمای پخش‌کنندهٔ لوما](website/site/desktop.webp)
 
 ## شروع از سورس
