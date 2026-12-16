@@ -1,0 +1,41 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/site/style.css" />
+    <title>مدیریت انتشار لوما</title>
+  </head>
+  <body class="admin">
+    <header>
+      <a href="/site/" class="brand" dir="ltr"
+        ><img src="/favicon.svg" alt="" />Luma</a
+      ><a href="/site/#download">صفحهٔ دانلود ↗</a>
+    </header>
+    <main>
+      <h2>مدیریت انتشار</h2>
+      <form id="login">
+        <label
+          >کلید مدیریت<input
+            type="password"
+            dir="ltr"
+            id="key"
+            autocomplete="current-password"
+            required /></label
+        ><button class="button">ورود</button>
+      </form>
+      <form id="editor" hidden>
+        <label>شمارهٔ نسخه<input id="version" dir="ltr" required /></label
+        ><label
+          >اطلاعیهٔ صفحهٔ دانلود<textarea id="notice" maxlength="400"></textarea>
+        </label>
+        <h3>فایل‌های قابل دانلود</h3>
+        <div id="options"></div>
+        <button class="button">ذخیرهٔ تغییرات</button>
+        <button type="button" class="button ghost" id="exit">خروج</button>
+      </form>
+      <p id="status" role="status"></p>
+    </main>
+    <script src="/site/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.p12
+*.jks
+*.keystore
+.env*
+*.log
+website/release.json*
+website/downloads/
+.DS_Store
+
+build/
+
+# Local export and historical development notes
+/Luma-Offline.html
+/docs/history/
+*.mobileprovision
+*.pem
+*.key

@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ir.metora.luma.player" android:versionCode="20200" android:versionName="2.2.0">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+ <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="Luma" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:theme="@android:style/Theme.Material.NoActionBar">
+ <activity android:name="ir.metora.luma.Luma" android:icon="@mipmap/ic_launcher" android:configChanges="orientation|screenSize|keyboardHidden|uiMode" android:exported="true">
+ <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+ </activity></application>
+</manifest>
