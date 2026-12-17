@@ -88,7 +88,6 @@
 body {
   background: var(--base) !important;
   color: var(--text);
-  min-height: 100dvh;
 }
 body:before {
   content: "";
@@ -158,7 +157,7 @@ button {
     color 0.2s;
 }
 button:active {
-  transform: scale(0.955);
+  transform: scale(0.97);
 }
 button:focus-visible,
 input:focus-visible,
@@ -215,7 +214,6 @@ header,
 }
 main {
   width: min(88%, 1300px);
-  min-height: 100dvh;
   margin: auto;
   padding: calc(env(safe-area-inset-top) + 32px) 0 30px;
 }
@@ -312,7 +310,7 @@ header {
   backdrop-filter: none;
   will-change: transform;
   transform: translate3d(var(--finger, var(--slot)), 0, 0);
-  transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.05);
+  transition: transform 0.25s cubic-bezier(0.22, 0.85, 0.28, 1);
 }
 .lens span {
   display: block;
@@ -335,7 +333,7 @@ header {
   transition: none;
 }
 .dock.dragging .lens span {
-  transform: scale(1.08, 1.04);
+  transform: scale(1.045, 1.035);
 }
 .dock.dragging button {
   color: var(--muted);
@@ -582,6 +580,7 @@ h1.long {
   outline: 1px dotted var(--a);
 }
 .transport {
+  --play-size: clamp(64px, 5.3vw, 80px);
   justify-content: space-between;
 }
 .transport .icon:first-child,
@@ -590,8 +589,11 @@ h1.long {
   color: var(--muted);
 }
 .transport .play {
-  width: clamp(64px, 5.3vw, 80px);
-  height: auto;
+  width: var(--play-size);
+  height: var(--play-size);
+  flex: 0 0 var(--play-size);
+  padding: 0;
+  border-radius: 50%;
   aspect-ratio: 1;
   box-shadow:
     0 0 35px rgba(var(--b), 0.4),
@@ -796,7 +798,7 @@ option {
   line-height: 1.6;
 }
 .mini {
-  position: sticky;
+  position: fixed;
   bottom: 22px;
   border-radius: 28px;
   padding: 10px 16px;
@@ -810,8 +812,8 @@ option {
   gap: 8px;
   justify-content: center;
 }
-.small .play {
-  width: 42px;
+.transport.small {
+  --play-size: 42px;
 }
 dialog {
   background: var(--sheet);
@@ -823,7 +825,7 @@ dialog {
   box-shadow: 0 24px 80px #0007;
   padding: 0;
   border-radius: 29px;
-  animation: open 0.24s;
+  animation: appear 0.18s ease-out;
   scrollbar-width: thin;
 }
 dialog::backdrop {
@@ -1060,39 +1062,9 @@ body:has(dialog[open]) #root {
     width: 40px;
     height: 40px;
   }
-  .dock,
-  [dir="rtl"] .dock {
-    position: fixed;
-    top: auto;
-    bottom: calc(15px + env(safe-area-inset-bottom));
-    left: 50%;
-    width: min(92vw, 460px);
-    height: 72px;
-    background:
-      linear-gradient(160deg, #ffffff17, #ffffff06),
-      color-mix(in srgb, var(--sheet) 73%, transparent);
-    box-shadow:
-      inset 0 1px 1px #fff6,
-      inset 0 -1px 3px #fff2,
-      0 12px 25px #0005;
-  }
-  .dock button {
-    flex-direction: column;
-    font-size: 11px;
-    gap: 4px;
-  }
-  .dock button svg {
-    width: 22px;
-    height: 22px;
-  }
-  .dock .chosen {
-    color: var(--a);
-  }
   .mini {
-    bottom: calc(98px + env(safe-area-inset-bottom));
     padding: 9px 12px;
     gap: 6px;
-    z-index: 2;
   }
   .rail .tile {
     width: calc((100% - 2 * var(--gap)) / 3);
@@ -1100,8 +1072,8 @@ body:has(dialog[open]) #root {
   .hero {
     margin: 32px auto;
   }
-  .transport .play {
-    width: 58px;
+  .transport {
+    --play-size: 58px;
   }
   h1 {
     font-size: 40px;
@@ -1130,14 +1102,12 @@ body:has(dialog[open]) #root {
   .player {
     width: 100%;
   }
-  .record {
-    width: min(97%, 49vh, 420px);
-  }
+
   .over {
     font-size: 11px;
   }
   h1 {
-    font-size: clamp(36px, 10vw, 46px);
+    font-size: clamp(29px, 8.6vw, 38px);
     margin: 0 0 4px;
   }
   .sub {
@@ -1150,8 +1120,8 @@ body:has(dialog[open]) #root {
   .transport {
     padding: 0 3px;
   }
-  .transport .play {
-    width: 62px;
+  .transport {
+    --play-size: 62px;
   }
   .utilities {
     margin-top: 10px;
@@ -1196,13 +1166,11 @@ body:has(dialog[open]) #root {
     width: 40px;
     height: 40px;
   }
-  .mini .icon {
+  .mini .icon:not(.play) {
     width: 32px;
     height: 36px;
   }
-  .mini .play {
-    width: 37px;
-  }
+
   .mini .trackmain {
     gap: 8px;
     font-size: 14px;
@@ -1224,9 +1192,6 @@ body:has(dialog[open]) #root {
   }
 }
 @media (max-height: 760px) and (max-width: 700px) {
-  .record {
-    width: 40vh;
-  }
   .hero {
     margin-top: 8px;
     gap: 10px;
@@ -1240,12 +1205,8 @@ body:has(dialog[open]) #root {
   .wave {
     height: 28px;
   }
-  .transport .play {
-    width: 54px;
-  }
-  .dock {
-    height: 65px;
-    bottom: calc(8px + env(safe-area-inset-bottom));
+  .transport {
+    --play-size: 54px;
   }
 }
 .cover {
@@ -1253,7 +1214,6 @@ body:has(dialog[open]) #root {
   height: auto;
 }
 .mini {
-  position: fixed;
   inset-inline: 4%;
   z-index: 2;
 }
@@ -1282,7 +1242,7 @@ main:has(.mini) footer {
 @media (max-width: 700px) {
   .record {
     width: 100%;
-    max-width: 51vh;
+    max-width: 51svh;
   }
   .hero {
     gap: 26px;
@@ -1304,7 +1264,7 @@ main:has(.mini) footer {
     gap: 12px;
   }
   .record {
-    max-width: 47vh;
+    max-width: 47svh;
   }
   .utilities {
     margin-top: 6px;
@@ -1349,12 +1309,16 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+html,
 body {
   overflow: hidden;
+  overscroll-behavior: none;
+  height: 100%;
 }
+
 #root {
-  height: 100vh;
-  height: 100dvh;
+  position: fixed;
+  inset: 0;
   overflow: auto;
   overflow-x: hidden;
   scrollbar-gutter: stable;
@@ -1385,9 +1349,6 @@ main {
   }
   .dock.dragging button[data-over] {
     color: var(--a);
-  }
-  .mini {
-    transform: translateZ(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {

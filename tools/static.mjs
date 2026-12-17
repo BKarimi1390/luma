@@ -1,3 +1,4 @@
+import { inlinePlayer } from './inline-player.mjs'
 import { createHash } from 'node:crypto'
 import {
   cpSync,
@@ -118,7 +119,7 @@ const labels = {
   ],
   Android: [
     'اندروید',
-    'اندروید ۸ به بالا. این نسخهٔ آزمایشی کنار نسخهٔ ۲.۱.۱ نصب می‌شود و کتابخانهٔ جداگانه دارد.',
+    'اندروید ۸ به بالا. این نسخهٔ آزمایشی کنار نسخهٔ ۲.۲.۰ نصب می‌شود و کتابخانهٔ جداگانه دارد.',
   ],
 }
 const cards = releases
@@ -171,31 +172,33 @@ if (!hosted) {
   manifest.id = './app/'
   for (const icon of manifest.icons) icon.src = '.' + icon.src
   write('manifest.json', JSON.stringify(manifest, null, 2))
-  const head = get('dist/index.html')
-    .split('<script type="module"')[0]
-    .replaceAll('href="/', 'href="../')
-  const offline = get('Luma-Offline.html')
-  const player =
-    head +
-    offline
-      .slice(offline.indexOf('<style>'))
-      .replace('</style><body', '</style></head><body')
-      .replace(
-        'true||location.host===',
-        'location.protocol==="file:"||location.host===',
-      )
-      .replace('"/site/"', '"../index.html"')
-      .replace('register("/sw.js")', 'register("../sw.js")')
-  if (
-    !player.includes('register("../sw.js")') ||
-    !player.includes('location.protocol==="file:"')
+  mkdirSync(join(root, 'sessions'))
+  for (let i = 0; i < 10; i++)
+    copy('dist/sessions/' + i + '.mp3', 'sessions/' + i + '.mp3')
+  write('app/index.html', inlinePlayer())
+  write(
+    '.htaccess',
+    `<IfModule mod_headers.c>
+ <FilesMatch "^(sw\\.js|manifest\\.json|index\\.html)$">
+  Header set Cache-Control "no-cache"
+ </FilesMatch>
+</IfModule>
+`,
   )
-    throw Error('Regenerate portable player')
-  write('app/index.html', player)
   page = page
     .replaceAll('href="/"', 'href="/app/index.html"')
     .replace('href="./"', 'href="/index.html"')
-  write('index.html', page.replaceAll('href="/', 'href="./'))
+  // Some Home Screen bookmarks reopen the saved URL instead of start_url.
+  const home = page.replaceAll('href="/', 'href="./').replace(
+    '<head>',
+    `<head><script>
+    if (!location.search && !location.hash &&
+        (navigator.standalone || matchMedia('(display-mode: standalone)').matches)) {
+      location.replace('./app/index.html')
+    }
+    </script>`,
+  )
+  write('index.html', home)
   write(
     'downloads/.htaccess',
     `<IfModule mod_mime.c>
@@ -220,7 +223,12 @@ for (const n of readdirSync(root, { recursive: true, withFileTypes: true })) {
   const path = join(n.parentPath, n.name)
   chmodSync(path, n.isDirectory() ? 0o755 : 0o644)
   const url = path.slice(root.length).split(sep).join('/')
-  if (n.isFile() && !url.startsWith('/downloads/') && url != '/sw.js')
+  if (
+    n.isFile() &&
+    !url.includes('/.') &&
+    !url.startsWith('/downloads/') &&
+    url != '/sw.js'
+  )
     files.push(url)
 }
 chmodSync(root, 0o755)

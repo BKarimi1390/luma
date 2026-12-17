@@ -7,6 +7,7 @@ import React, {
   useContext,
 } from "react";
 import { useShallow } from "zustand/react/shallow";
+import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 import {
   House,
@@ -172,6 +173,14 @@ function Logo() {
     </span>
   );
 }
+// Keep the fixed controls outside WebKit's momentum-scrolling container.
+const bottomNavigation = window.matchMedia(
+  "(max-width: 1100px), (pointer: coarse), (hover: none) and (max-height: 540px)",
+);
+function watchNavigation(update: () => void) {
+  bottomNavigation.addEventListener("change", update);
+  return () => bottomNavigation.removeEventListener("change", update);
+}
 function Dock() {
   const { s, go, l, fa } = ui();
   const tabs: [View, LucideIcon, string][] = [
@@ -213,10 +222,12 @@ function Dock() {
   React.useLayoutEffect(() => {
     window.addEventListener("blur", reset);
     window.addEventListener("orientationchange", reset);
+    window.addEventListener("resize", reset);
     return () => {
       reset();
       window.removeEventListener("blur", reset);
       window.removeEventListener("orientationchange", reset);
+      window.removeEventListener("resize", reset);
     };
   }, [fa, s.view]);
   return (
@@ -785,7 +796,7 @@ function Collection() {
               }}
             />
           )}
-          {title}
+          <span className="ellipsis">{title}</span>
         </h2>
         {list ? (
           pl ? (
@@ -1940,7 +1951,7 @@ function Panel({ mode, a }: { mode: Modal; a: Track }) {
         return (
           <div className="about">
             <Logo />
-            <p>2.2.0</p>
+            <p>2.2.1</p>
             <p dir="ltr">Made By Benyamin Karimi</p>
             <p>
               {l(
@@ -1977,7 +1988,10 @@ function Panel({ mode, a }: { mode: Modal; a: Track }) {
 
 import { chooseTree } from "./lib/music/mobile-folder";
 import { safeStateStorage } from "./lib/music/safe-storage";
+const siteRoot = document.documentElement.dataset.lumaBase;
 const packaged =
+  location.protocol === "file:" ||
+  document.documentElement.hasAttribute("data-portable") ||
   location.hostname === "appassets.androidplatform.net" ||
   location.host === "127.0.0.1:48937" ||
   !!(window as any).Capacitor;
@@ -1991,7 +2005,9 @@ function OfflineStatus() {
   if (packaged || !import.meta.env.PROD) return null;
   return (
     <div className="offline">
-      <a href="/site/">{l("Website & downloads", "سایت و دانلود")}</a>
+      <a href={siteRoot ? siteRoot + "index.html?site=1" : "/site/"}>
+        {l("Website & downloads", "سایت و دانلود")}
+      </a>
       <span role="status">
         {ready
           ? "✓ " + l("Ready offline", "آمادهٔ پخش آفلاین")
@@ -2145,6 +2161,27 @@ function App() {
     return () => window.removeEventListener("keydown", key);
   });
   const home = s.view === "home";
+  const mobile = React.useSyncExternalStore(
+    watchNavigation,
+    () => bottomNavigation.matches,
+  );
+  const mini = !home && (
+    <div className="mini glass">
+      <button className="trackmain" onClick={() => go("home")}>
+        <Art track={t} />
+        <div>
+          <b className="ellipsis">{t.title}</b>
+          <small className="ellipsis">{t.artist}</small>
+        </div>
+      </button>
+      <Transport mini />
+      <Button
+        icon={ListMusic}
+        label={l("Queue", "صف پخش")}
+        action={() => show("queue")}
+      />
+    </div>
+  );
   return (
     <context.Provider
       value={{
@@ -2165,6 +2202,7 @@ function App() {
     >
       <Skin id={theme} />
       <main
+        className={home ? "home" : "withMini"}
         onDragOver={(e) => {
           e.preventDefault();
           dragging(true);
@@ -2182,7 +2220,7 @@ function App() {
           <button onClick={() => go("home")}>
             <Logo />
           </button>
-          <Dock />
+          {!mobile && <Dock />}
           <div className="flex actions">
             <Button
               icon={Search}
@@ -2236,25 +2274,9 @@ function App() {
             )}
           </>
         ) : (
-          <>
-            <Collection key={s.view} />
-            <div className="mini glass">
-              <button className="trackmain" onClick={() => go("home")}>
-                <Art track={t} />
-                <div>
-                  <b className="ellipsis">{t.title}</b>
-                  <small className="ellipsis">{t.artist}</small>
-                </div>
-              </button>
-              <Transport mini />
-              <Button
-                icon={ListMusic}
-                label={l("Queue", "صف پخش")}
-                action={() => show("queue")}
-              />
-            </div>
-          </>
+          <Collection key={s.view} />
         )}
+        {!mobile && mini}
         <footer>
           <button onClick={() => show("about")}>
             {l("About Luma", "درباره لوما")}
@@ -2263,6 +2285,14 @@ function App() {
         </footer>
         <OfflineStatus />
       </main>
+      {mobile &&
+        createPortal(
+          <div className="bottomBar">
+            {mini}
+            <Dock />
+          </div>,
+          document.body,
+        )}
       {panel.mode && (
         <Panel key={panel.mode} mode={panel.mode} a={panel.a || t} />
       )}
@@ -2289,6 +2319,8 @@ async function start() {
     /^https?:$/.test(location.protocol) &&
     !packaged
   )
-    navigator.serviceWorker.register("/sw.js").catch(console.warn);
+    navigator.serviceWorker
+      .register((siteRoot || "/") + "sw.js", { updateViaCache: "none" })
+      .catch(console.warn);
 }
 start();

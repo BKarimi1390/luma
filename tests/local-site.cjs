@@ -17,6 +17,8 @@ const assert = require('node:assert/strict')
       await p.context().setOffline(true)
       await p.route('**/*', (route) => {
         const file = new URL(route.request().url()).pathname.slice(1)
+        if (/^sessions\/[0-9]\.mp3$/.test(file))
+          return route.fulfill({ path: root + '/' + file })
         if (!['index.html', 'site/index.html', 'app/index.html'].includes(file))
           return route.abort()
         return route.fulfill({

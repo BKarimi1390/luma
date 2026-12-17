@@ -116,7 +116,12 @@ function cacheTrackUrl(id: string, blob: Blob): string {
 
 /** Resolve a playable object URL for a track. Interactive for fsa tracks. */
 export async function resolveTrackSrc(track: Track): Promise<ResolveResult> {
-  if (track.folderId === 'sampler' && /^session-[0-9]$/.test(track.id)) return {ok:true,src:'/sessions/'+track.id.slice(-1)+'.mp3'}
+  if (track.folderId === 'sampler' && /^session-[0-9]$/.test(track.id)) {
+    const id = track.id.slice(-1)
+    const packed = (globalThis as { lumaTrack?: (id: string) => string }).lumaTrack
+    const base = typeof document === 'undefined' ? '/' : document.documentElement.dataset.lumaBase || '/'
+    return { ok: true, src: packed ? packed(id) : base + 'sessions/' + id + '.mp3' }
+  }
   if (track.storage.kind === 'blob') {
     try {
       const cached = trackUrlCache.get(track.id)

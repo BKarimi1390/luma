@@ -8,7 +8,7 @@ Install the Windows resource compiler with `go install github.com/akavel/rsrc@v0
 
 ## Android
 
-Run `bash tools/android.sh` with JDK 21, Android SDK platform 35, build-tools 35.0.0, zip and openssl. Point ANDROID_HOME at the SDK, or set both BUILD_TOOLS and ANDROID_JAR to absolute paths. An optional ECJ environment variable can point at Eclipse Compiler 3.39.0. Version 2.2.0 uses ir.metora.luma.player so the previous preview can remain installed with its data. A new preview key is generated for each build unless LUMA_KEYSTORE and LUMA_KEY_PASS identify your own single-key signing store and password. Use a permanent signing key for production upgrades. The manifest requests no Internet or broad storage permissions. ACTION_OPEN_DOCUMENT grants access to chosen files. There is no native background playback service. OS power policies may suspend playback.
+Run `bash tools/android.sh` with JDK 21, Android SDK platform 35, build-tools 35.0.0, zip and openssl. Point ANDROID_HOME at the SDK, or set both BUILD_TOOLS and ANDROID_JAR to absolute paths. An optional ECJ environment variable can point at Eclipse Compiler 3.39.0. Preview 2.2.1 uses ir.metora.luma.preview221 so the previous preview can remain installed with its data. A new preview key is generated for each build unless LUMA_KEYSTORE and LUMA_KEY_PASS identify your own single-key signing store and password. Use a permanent signing key for production upgrades. The manifest requests no Internet or broad storage permissions. ACTION_OPEN_DOCUMENT grants access to chosen files. There is no native background playback service. OS power policies may suspend playback.
 
 ## iOS
 

@@ -41,7 +41,14 @@
     <title>Luma • Offline music player</title>
   </head>
   <body style="margin: 0; background: #100e18">
-    <div id="root"></div>
+    <div id="root">
+      <div role="status" style="position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:#eee6ff;font:600 24px system-ui">
+        <img width="58" height="58" src="/favicon.svg" alt="" />
+        Luma
+        <a href="" dir="rtl" style="font:15px system-ui;color:#d1b6ff;visibility:hidden;animation:retry 0s 12s forwards">تلاش دوباره</a>
+      </div>
+    </div>
+    <style>@keyframes retry { to { visibility: visible } }</style>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

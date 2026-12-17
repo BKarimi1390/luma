@@ -379,39 +379,350 @@ dialog.full {
     width: 78px;
   }
 }
+/* The lens moves inside a stationary bottom bar. The icon and label sit
+   above the home indicator while the glass extends into its margin. */
+:root {
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --dock-gap: max(4px, calc(var(--safe-bottom) - 12px));
+  --dock-height: 66px;
+  --dock-space: calc(var(--dock-gap) + var(--dock-height) + 10px);
+}
+.bottomBar {
+  position: fixed;
+  z-index: 6;
+  inset-inline: max(3vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  bottom: var(--dock-gap);
+  max-width: 495px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  pointer-events: none;
+}
+.bottomBar .dock,
+.bottomBar .mini {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  transform: none;
+  margin: 0;
+  pointer-events: auto;
+}
+.bottomBar .dock {
+  height: var(--dock-height);
+  background:
+    linear-gradient(165deg, #fff2, transparent),
+    color-mix(in srgb, var(--sheet) 84%, transparent);
+  box-shadow:
+    inset 0 1px 1px #fff6,
+    inset 0 -1px 3px #fff2,
+    0 8px 20px #0004;
+}
+.bottomBar .dock button {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  font-size: clamp(11px, 3vw, 12px);
+  line-height: 1.35;
+  gap: 3px;
+  letter-spacing: normal;
+}
+.bottomBar .dock button svg {
+  width: 21px;
+  height: 21px;
+}
+.bottomBar .dock .chosen {
+  color: var(--a);
+}
+.bottomBar .mini {
+  height: 62px;
+  border-radius: 26px;
+  padding: 8px 10px;
+  gap: clamp(3px, 1.6vw, 9px);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.bottomBar .mini .icon:not(.play) {
+  width: clamp(34px, 9.5vw, 42px);
+  height: 42px;
+}
+.mini .trackmain .art {
+  width: 40px;
+  height: 40px;
+}
+.mini .transport.small {
+  --play-size: 42px;
+  gap: 2px;
+}
+.bottomBar .trackmain {
+  gap: 8px;
+  line-height: 1.28;
+}
+.bottomBar .trackmain small {
+  margin-top: 3px;
+}
+.transport .play:active {
+  transform: none;
+  box-shadow:
+    inset 0 0 0 3px #ffffff60,
+    0 0 24px rgba(var(--b), 0.55);
+}
+.transport .play svg {
+  animation: appear 160ms ease-out;
+}
 @media (max-width: 1100px),
   (pointer: coarse),
   (hover: none) and (max-height: 540px) {
+  #root {
+    bottom: var(--dock-space);
+  }
+  #root:has(.withMini) {
+    bottom: calc(var(--dock-space) + 70px);
+  }
   main {
-    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+    padding-bottom: 12px;
   }
-  .dock,
-  [dir="rtl"] .dock {
-    position: fixed;
-    top: auto;
-    bottom: calc(12px + env(safe-area-inset-bottom));
-    left: 50%;
-    width: min(94vw, 495px);
-    height: 70px;
-    background:
-      linear-gradient(165deg, #fff2, transparent),
-      color-mix(in srgb, var(--sheet) 78%, transparent);
-    box-shadow:
-      inset 0 1px 1px #fff6,
-      inset 0 -1px 3px #fff2,
-      0 12px 25px #0005;
+  .collection {
+    min-height: min(42svh, 420px);
+    margin-block: 26px;
   }
-  .dock button {
-    flex-direction: column;
-    font-size: clamp(10px, 2.8vw, 12px);
+  footer {
+    padding: 18px 0;
+  }
+  .offline {
+    line-height: 1.5;
+  }
+  .toast {
+    bottom: var(--dock-space);
+  }
+  body:has(.withMini) .toast {
+    bottom: calc(var(--dock-space) + 70px);
+  }
+
+  .collection > .line > h2 {
+    min-width: 0;
+  }
+  .collection > .line > .cta {
+    flex: none;
+  }
+  .collection .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .collection .tabs button {
+    padding: 0 4px;
+    line-height: 1.3;
+  }
+  .collection,
+  .hero {
+    animation: appear 180ms ease-out;
+  }
+  .player h1,
+  .console h1 {
+    display: block;
+    line-height: 1.28;
+  }
+  .sub {
+    font-size: clamp(14px, 3.8vw, 16px);
+    line-height: 1.45;
+  }
+  .console .sub {
+    text-align: left;
+  }
+  [dir="rtl"] .console .sub {
+    text-align: right;
+  }
+  .over {
+    line-height: 1.4;
+  }
+  .player .over,
+  .console .over {
+    font-size: 12px;
+  }
+  .dialogtitle h2 {
+    font-size: 21px;
+  }
+  .dialogtitle {
+    padding-block: 6px 10px;
+  }
+  .studio .skinHeader {
+    top: 58px;
+  }
+  dialog {
+    overscroll-behavior: contain;
+  }
+  .option,
+  .toggle {
+    font-size: 15px;
+  }
+  .option small,
+  .source small {
+    font-size: 13px;
+  }
+  .inside input:not([type="range"]),
+  .inside select,
+  .inside textarea {
+    font-size: 16px;
+  }
+  .trackmain:active,
+  .record:active,
+  .tile:active,
+  .option:active {
+    transform: none;
+  }
+  .lyrics button.accent {
+    width: 100%;
+    transform: none;
+  }
+  .lyrics button {
+    transition:
+      opacity 220ms,
+      color 220ms;
+  }
+  .lyrics button:active {
+    transform: none;
+  }
+  .showpiece {
+    animation: appear 220ms ease-out;
+  }
+  .studio .skinCloud {
+    animation: none;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  header {
+    height: 52px;
+  }
+  main {
+    padding-top: calc(10px + var(--safe-top));
+  }
+  .hero {
+    --hero-inset: clamp(8px, 2svh, 22px);
+    gap: clamp(10px, 2svh, 20px);
+    margin-top: var(--hero-inset);
+    /* Finish the current player before the scrolling shelf begins. */
+    min-height: calc(
+      100svh - var(--safe-top) - var(--dock-space) - var(--hero-inset) - 90px
+    );
+    justify-content: space-evenly;
+  }
+  .hero .record {
+    max-width: clamp(
+      145px,
+      calc((100svh - var(--safe-top) - var(--dock-space) - 406px) * 1.48),
+      51svh
+    );
+  }
+  .player h1,
+  .console h1 {
+    height: clamp(38px, 11vw, 49px);
+    line-height: clamp(38px, 11vw, 49px);
+  }
+  .player h1.long,
+  .console h1.long {
+    font-size: clamp(23px, 6.6vw, 29px);
+  }
+  .hero .utilities {
+    margin-top: 8px;
+  }
+  .hero .scrubber {
+    margin-top: 14px;
+  }
+  .tools .icon {
+    width: clamp(34px, 10vw, 42px);
+  }
+  .utilities input {
+    width: clamp(62px, 21vw, 94px);
+  }
+  .full .immersive {
+    padding: calc(10px + var(--safe-top)) 6vw calc(10px + var(--safe-bottom));
+  }
+  .full .stageGrid {
+    gap: 1.5svh;
+    padding: 1.5svh 0;
+  }
+  .full .showpiece .portrait {
+    width: min(78vw, 36svh);
+  }
+  .full .console .scrubber {
+    margin: 1.6svh 0 1svh;
+  }
+  .full .stageTools {
+    margin-top: 1.4svh;
+  }
+  .full .showpiece .lyricBox {
+    height: min(78vw, 36svh);
+  }
+  .full .immersive:has(.modes) .lyricBox {
+    height: min(68vw, 29svh);
+  }
+}
+@media (max-width: 700px) and (max-height: 760px) and (orientation: portrait) {
+  .hero {
+    --hero-inset: 7px;
+    gap: 9px;
+  }
+  .hero .record {
+    max-width: clamp(
+      146px,
+      calc((100svh - var(--safe-top) - var(--dock-space) - 370px) * 1.48),
+      45svh
+    );
+  }
+  .full .showpiece .portrait {
+    width: min(72vw, 32svh);
+  }
+  .full .showpiece .lyricBox {
+    height: min(72vw, 32svh);
+  }
+  .full .console .wave {
+    height: 38px;
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .full .stageTools button:not(.icon) {
+    font-size: 12px;
+    padding: 8px 6px;
     gap: 4px;
   }
-  .dock button svg {
-    width: 21px;
-    height: 21px;
+  .full .stageTools {
+    gap: 2px;
   }
-  .mini {
-    bottom: calc(95px + env(safe-area-inset-bottom));
+  .full .stageTools .icon {
+    width: 33px;
+  }
+  .mini .trackmain .art {
+    width: 34px;
+    height: 34px;
+  }
+  .bottomBar .trackmain {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .bottomBar .trackmain small {
+    font-size: 12px;
+  }
+  .collection h2 {
+    font-size: 19px;
+  }
+  .collection .cta {
+    padding-inline: 9px;
+  }
+  .player .tools {
+    gap: 1px;
+  }
+  .utilities > .flex {
+    gap: 3px;
+  }
+  .utilities input {
+    width: 56px;
+  }
+  footer,
+  .offline {
+    flex-wrap: wrap;
   }
 }
 @media (max-width: 700px) and (orientation: portrait) {
@@ -439,7 +750,7 @@ dialog.full {
     width: min(76vw, 38dvh);
   }
   .console h1 {
-    font-size: clamp(32px, 9vw, 46px);
+    font-size: clamp(28px, 8.4vw, 38px);
     margin: 1px 0 4px;
   }
   .console .scrubber {
@@ -493,6 +804,75 @@ dialog.full {
   }
 }
 @media (max-height: 550px) and (orientation: landscape) {
+  main {
+    padding-top: max(4px, var(--safe-top));
+  }
+  header {
+    height: 44px;
+  }
+  .logo {
+    font-size: 23px;
+  }
+  .logo img {
+    width: 31px;
+  }
+  .actions .icon,
+  .actions .cta {
+    height: 40px;
+    width: 40px;
+    padding: 0;
+  }
+  .actions .cta span {
+    display: none;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(265px, 49%);
+    max-width: 900px;
+    gap: 4%;
+    margin: 4px auto 16px;
+  }
+  .hero .record {
+    max-width: min(100%, 83svh);
+    justify-self: center;
+  }
+  .player .titleline {
+    height: 36px;
+  }
+  .player h1,
+  .player h1.long {
+    font-size: 26px;
+    margin: 0;
+    height: 34px;
+    line-height: 34px;
+  }
+  .player .sub {
+    font-size: 14px;
+  }
+  .player .transport {
+    --play-size: 48px;
+  }
+  .player .wave {
+    height: clamp(23px, 7svh, 38px);
+    margin-bottom: 5px;
+  }
+  .player .scrubber {
+    margin: 5px 0 2px;
+  }
+  .player .utilities {
+    margin-top: 0;
+    gap: 4px;
+  }
+  .player .utilities .flex {
+    gap: 2px;
+  }
+  .player .utilities input {
+    width: clamp(63px, 9vw, 95px);
+  }
+  .player .tools .icon {
+    width: clamp(34px, 4.7vw, 42px);
+  }
+
   .immersive {
     padding-block: 8px;
   }
@@ -516,8 +896,8 @@ dialog.full {
     height: 34px;
     margin-bottom: 5px;
   }
-  .console .transport .play {
-    width: 44px;
+  .console .transport {
+    --play-size: 48px;
   }
   .console .modes {
     margin: 0;
@@ -530,13 +910,26 @@ dialog.full {
     font-size: 12px;
     padding: 7px;
   }
-  .dock,
-  [dir="rtl"] .dock {
-    height: 57px;
-    bottom: calc(6px + env(safe-area-inset-bottom));
+  :root {
+    --dock-height: 58px;
+    --dock-gap: max(3px, calc(var(--safe-bottom) - 7px));
   }
-  .mini {
-    bottom: calc(70px + env(safe-area-inset-bottom));
+  .bottomBar .dock button {
+    gap: 1px;
+    font-size: 11px;
+  }
+  main {
+    width: min(
+      88%,
+      calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))
+    );
+  }
+  .immersive {
+    padding-inline: max(
+      5vw,
+      env(safe-area-inset-left),
+      env(safe-area-inset-right)
+    );
   }
 }
 @media (max-width: 390px) {
@@ -552,8 +945,8 @@ dialog.full {
   }
 }
 @media (max-width: 700px) and (orientation: portrait) {
-  .immersive:has(.modes) .portrait {
-    width: min(68vw, 29dvh);
+  .full .immersive:has(.modes) .portrait {
+    width: min(68vw, 29svh);
   }
   .immersive:has(.modes) .lyricBox {
     height: 30dvh;

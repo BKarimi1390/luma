@@ -1,26 +1,22 @@
 <p align="center"><img src="public/apple-touch-icon.png" width="92" alt="Luma"></p>
 
-# Luma 2.2.0
+# Luma 2.2.1
 
 Made By Benyamin Karimi
 
 لوما پخش‌کنندهٔ موسیقی آفلاین با رابط فارسی و انگلیسی است. فایل‌ها با انتخاب کاربر از دستگاه خوانده می‌شوند و کتابخانه روی همان دستگاه می‌ماند. لوما ۲۴ پوسته، پنج حالت نمایش موج صدا، اکولایزر و پشتیبانی از متن زمان‌بندی‌شدهٔ LRC دارد.
 
-## [دانلود لوما ۲.۲.۰](https://github.com/BKarimi1390/luma/releases/tag/v2.2.0)
-
-برای دانلود از این مخزن خصوصی، با حسابی وارد گیت‌هاب شوید که به مخزن دسترسی دارد.
+## [دانلود لوما ۲.۲.۱](https://github.com/BKarimi1390/luma/releases/tag/v2.2.1)
 
 | نسخه | دانلود |
 | --- | --- |
-| ویندوز ۶۴ بیتی | [اجرای مستقیم EXE](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma.exe) · [فایل ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Windows-x64.zip) |
-| اوبونتو و دبیان ۶۴ بیتی | [بستهٔ نصب DEB](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Linux-amd64.deb) |
-| لینوکس x64 | [برنامه و اسکریپت نصب ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Linux-x64.zip) |
-| اندروید ۸ به بالا | [بستهٔ آزمایشی APK](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Android.apk) |
-| مرورگر دسکتاپ | [نسخهٔ آفلاین ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Offline.zip) · [فایل HTML](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Offline.html) |
-| سایت و وب‌اپ آیفون و آیپد | [بستهٔ cPanel](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-cPanel.zip) · [راهنمای فارسی](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-cPanel-Guide.txt) |
-| سورس کد | [دانلود سورس ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Source.zip) · [مشاهدهٔ کد در گیت‌هاب](https://github.com/BKarimi1390/luma/tree/v2.2.0) |
-| بستهٔ کامل | [سورس، برنامه‌ها و سایت در یک ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma-Complete.zip) |
-| فایل‌های جانبی | [آیکون ویندوز](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/Luma.ico) · [مقادیر SHA-256](https://github.com/BKarimi1390/luma/releases/download/v2.2.0/SHA256SUMS.txt) |
+| ویندوز ۶۴ بیتی | [اجرای مستقیم EXE](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma.exe) · [فایل ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Windows-x64.zip) |
+| اوبونتو و دبیان ۶۴ بیتی | [بستهٔ نصب DEB](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Linux-amd64.deb) |
+| لینوکس x64 | [برنامه و اسکریپت نصب ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Linux-x64.zip) |
+| اندروید ۸ به بالا | [بستهٔ آزمایشی APK](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Android.apk) |
+| مرورگر دسکتاپ | [نسخهٔ آفلاین ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Offline.zip) · [فایل HTML](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Offline.html) |
+| سورس کد | [دانلود سورس ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Source.zip) · [مشاهدهٔ کد در گیت‌هاب](https://github.com/BKarimi1390/luma/tree/v2.2.1) |
+| فایل‌های جانبی | [آیکون ویندوز](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma.ico) |
 
 ![نمای پخش‌کنندهٔ لوما](website/site/desktop.webp)
 
@@ -42,9 +38,9 @@ npm run dev
 
 ## خروجی سایت برای cPanel
 
-راهنمای فارسی در CPANEL-FA.txt قرار دارد. فقط آرشیو Luma-cPanel.zip را در ریشهٔ دامنه، زیردامنه یا زیرپوشهٔ دلخواه استخراج کنید. فایل پروژه خصوصی است. صفحهٔ معرفی در index.html و پخش‌کننده در app/index.html قرار دارند. برای آزمایش محلی، کل پوشه را استخراج کنید. برای نصب و استفادهٔ آفلاین HTTPS را فعال کنید.
+راهنمای فارسی در CPANEL-FA.txt قرار دارد. فقط آرشیو آمادهٔ cPanel را در ریشهٔ دامنه، زیردامنه یا زیرپوشهٔ دلخواه استخراج کنید. سورس و فایل‌های پیکربندی را در مسیر عمومی هاست قرار ندهید. صفحهٔ معرفی در index.html و پخش‌کننده در app/index.html قرار دارند. برای آزمایش محلی، کل پوشه را استخراج کنید. برای نصب و استفادهٔ آفلاین HTTPS را فعال کنید.
 
-برای بازسازی خروجی، پس از ساخت پخش‌کننده با npm run build و اجرای node tools/portable.mjs و ساخت بسته‌های دلخواه، دستور زیر را اجرا کنید. فایل‌های دانلودی را می‌توانید از آرشیو cPanel در website/downloads کپی کنید. اجرای دستور به ابزار zip نیاز دارد، مگر این‌که فایل Luma-Offline.zip از قبل در پوشهٔ دانلود باشد. اگر نسخهٔ HTML آفلاین را عوض کردید، ZIP آفلاین قبلی را به خارج از پوشهٔ دانلود منتقل کنید تا دوباره ساخته شود. برای ساخت مجدد، خروجی قبلی build/cpanel را ابتدا به محل دیگری منتقل کنید.
+برای بازسازی خروجی، پس از ساخت پخش‌کننده با npm run build و اجرای node tools/portable.mjs و ساخت بسته‌های دلخواه، دستور زیر را اجرا کنید. فایل‌های پلتفرم‌های دلخواه را از بخش Releases در website/downloads قرار دهید. اجرای دستور به ابزار zip نیاز دارد، مگر این‌که فایل Luma-Offline.zip از قبل در پوشهٔ دانلود باشد. اگر نسخهٔ HTML آفلاین را عوض کردید، ZIP آفلاین قبلی را به خارج از پوشهٔ دانلود منتقل کنید تا دوباره ساخته شود. برای ساخت مجدد، خروجی قبلی build/cpanel را ابتدا به محل دیگری منتقل کنید.
 
 ```sh
 npm run cpanel
@@ -60,10 +56,12 @@ python3 -m http.server 5321 --bind 127.0.0.1 --directory build/cpanel
 
 ```sh
 node tests/cpanel.cjs
+node tests/mobile-shell.cjs
+ENGINE=webkit node tests/mobile-shell.cjs
 ```
 
 ## اجرای مستقیم
-در بستهٔ کامل، فایل Luma-Offline.html را از ZIP بیرون بیاورید و با مرورگر به‌روز دسکتاپ باز کنید. اجرای مستقیم به اینترنت، Node.js و نصب وابستگی‌ها نیاز ندارد. دسترسی مرورگر به فایل محلی و IndexedDB ممکن است در برخی دستگاه‌ها محدود باشد. در این صورت از اجرای محلی سایت یا بستهٔ مربوط به سیستم استفاده کنید. فایل dist/index.html برای اجرا با وب‌سرور است.
+فایل Luma-Offline.html را از Luma-Offline.zip بیرون بیاورید و با مرورگر به‌روز دسکتاپ باز کنید. اجرای مستقیم به اینترنت، Node.js و نصب وابستگی‌ها نیاز ندارد. دسترسی مرورگر به فایل محلی و IndexedDB ممکن است در برخی دستگاه‌ها محدود باشد. در این صورت از اجرای محلی سایت یا بستهٔ مربوط به سیستم استفاده کنید. فایل dist/index.html برای اجرا با وب‌سرور است.
 
 در ZIP سبک سورس، پوشه‌های خروجی و برنامه‌های اجرایی از قبل ساخته نشده‌اند. برای ساخت، Node.js نسخهٔ ۲۲٫۱۲ یا بالاتر را نصب کنید و در پوشهٔ پروژه به‌ترتیب دستورات زیر را اجرا کنید. مرحلهٔ نصب بسته‌ها به اینترنت نیاز دارد.
 
@@ -74,13 +72,13 @@ node tools/portable.mjs
 npm run manage
 ```
 
-## اجرای سریع در بستهٔ کامل
+## اجرای نسخه‌های آماده
 
-فایل‌های آماده در پوشهٔ `website/downloads` قرار دارند. برای استفاده از این نسخه‌ها نیازی به نصب ابزار توسعه یا راه‌اندازی سایت نیست.
+فایل‌های آماده در بخش Releases قرار دارند. برای استفاده از این نسخه‌ها نیازی به نصب ابزار توسعه یا راه‌اندازی سایت نیست.
 
 - ویندوز x64 — فایل Luma.exe را مستقیم اجرا کنید. فایل امضای ناشر ندارد.
 - لینوکس x64 — برای دبیان و اوبونتو فایل Luma-Linux-amd64.deb را با نصب‌کنندهٔ سیستم باز کنید یا در پوشهٔ دانلود از دستور `sudo apt install ./Luma-Linux-amd64.deb` استفاده کنید. برای توزیع‌های دیگر پس از استخراج ZIP لینوکس از دستور `sh install-linux.sh` برای نصب در منوی برنامه‌ها استفاده کنید.
-- اندروید ۸ به بالا — APK آزمایشی به WebView به‌روز نیاز دارد. شناسهٔ نسخهٔ آزمایشی جدید متفاوت است و در کنار ۲.۱.۱ نصب می‌شود. برای حفظ اطلاعات قبلی نیازی به حذف آن ندارید. انتخاب موسیقی و تنظیمات را در نسخهٔ جدید تکرار کنید.
+- اندروید ۸ به بالا — APK آزمایشی به WebView به‌روز نیاز دارد. شناسهٔ نسخهٔ آزمایشی جدید متفاوت است و در کنار ۲.۲.۰ نصب می‌شود. برای حفظ اطلاعات قبلی نیازی به حذف آن ندارید. انتخاب موسیقی و تنظیمات را در نسخهٔ جدید تکرار کنید.
 - آیفون — نسخهٔ وب را با Safari از نشانی HTTPS باز کنید. از Share گزینهٔ Add to Home Screen را انتخاب کنید. از آیکون نصب‌شده برای اولین بار با اینترنت وارد برنامه شوید و تا نمایش Ready offline پایین صفحه صبر کنید. فایل‌ها را در همین نسخه از Files انتخاب کنید. نسخهٔ بومی iOS به ساخت و امضا در Xcode نیاز دارد.
 
 روی دسکتاپ برنامه موتور مرورگر سیستم را برای رابط کاربری استفاده می‌کند و همهٔ فایل‌های لازم داخل اجراکننده قرار دارند. مرورگرهای خانوادهٔ Chromium برای حالت پنجره‌ای و اتصال پوشه مناسب هستند. نسخهٔ محلی روی 127.0.0.1 و پورت 48937 کار می‌کند. اگر باز کردن خودکار پنجره انجام نشد، پس از اجرای برنامه به http://127.0.0.1:48937/ بروید. پس از بستن همهٔ پنجره‌ها سرویس محلی در حدود پنج دقیقه خاتمه می‌یابد.
@@ -138,6 +136,10 @@ URL=http://127.0.0.1:3000/ node tests/touch-folders.cjs
 پس از ساخت سه فایل نصبی در `website/downloads`، آزمون پنل را با `node tests/site.cjs` اجرا کنید. این آزمون از پوشهٔ موقت استفاده می‌کند. برای ساخت پلتفرم‌ها راهنمای native/README.md را ببینید. این نسخه از React و Vite و موتور صوت و پایگاه IndexedDB پروژهٔ اولیه استفاده می‌کند. رابط و تنظیمات دوباره طراحی شده‌اند و تمام کنترل‌های تخصصی قبلی عیناً منتقل نشده‌اند.
 
 Made with ❤️ By Benyamin Karimi
+
+## تغییرات نسخهٔ ۲.۲.۱
+
+داک و مینی‌پلیر از محتوای اسکرولی جدا شدند. دکمهٔ پخش و مکث در همهٔ اندازه‌ها گرد است. اجرای وب‌اپ از صفحهٔ اصلی، اندازهٔ نوشته‌ها و چیدمان پخش تمام‌صفحه در گوشی اصلاح شد. در بستهٔ cPanel، فایل‌های صوتی نمونه در پوشهٔ sessions قرار دارند و پس از نخستین اجرای آنلاین برای پخش آفلاین ذخیره می‌شوند.
 
 ## تغییرات نسخهٔ ۲.۲
 
