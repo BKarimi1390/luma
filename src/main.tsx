@@ -76,6 +76,8 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/vazirmatn";
 import "./styles.css";
 import "./media.css";
+import "./listening.css";
+import { useSleeve } from "./Artwork";
 import {
   Skin,
   Studio,
@@ -391,7 +393,20 @@ function Wave({ large = false }: { large?: boolean }) {
     time = useTime(),
     engine = getEngine();
   const duration = (s.hasPlaybackSession && engine.duration) || t.duration || 1;
-  const seconds = s.hasPlaybackSession ? time : 0;
+  const [preview, setPreview] = useState<number | null>(null);
+  const scrubbing = useRef<number | null>(null);
+  const seconds =
+    preview ?? (s.hasPlaybackSession ? Math.min(duration, time) : 0);
+  const progress = (seconds / duration) * 100;
+  const cancel = () => {
+    scrubbing.current = null;
+    setPreview(null);
+  };
+  useEffect(() => {
+    cancel();
+    window.addEventListener("blur", cancel);
+    return () => window.removeEventListener("blur", cancel);
+  }, [t.id]);
   const bars = useMemo(
     () =>
       included(t) ? recordings[+t.id.slice(-1)].wave : staticWave(t.id, 112),
@@ -424,15 +439,22 @@ function Wave({ large = false }: { large?: boolean }) {
               key={i}
               style={{
                 height: Math.max(7, (v / max) ** 1.55 * 96) + "%",
-                opacity: i / 112 <= seconds / duration ? 1 : 0.49,
+                opacity: i / bars.length <= seconds / duration ? 1 : 0.6,
               }}
             />
           ))
         )}
-        {reactive && (
-          <div className="position">
-            <div style={{ width: (100 * seconds) / duration + "%" }} />
-          </div>
+        <div className="position" aria-hidden="true">
+          <div style={{ width: progress + "%" }} />
+        </div>
+        {preview !== null && (
+          <span
+            className="timeBubble"
+            aria-hidden="true"
+            style={{ left: "clamp(32px, " + progress + "%, 100% - 32px)" }}
+          >
+            {formatTime(seconds)}
+          </span>
         )}
         <input
           aria-label={l("Seek", "زمان پخش")}
@@ -441,7 +463,26 @@ function Wave({ large = false }: { large?: boolean }) {
           max={duration}
           step=".1"
           value={seconds}
-          onChange={(e) => seek(+e.target.value)}
+          aria-valuetext={formatTime(seconds) + " / " + formatTime(duration)}
+          onPointerDown={(e) => {
+            if (!e.isPrimary || e.button !== 0) return;
+            scrubbing.current = e.pointerId;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            setPreview(seconds);
+          }}
+          onPointerUp={(e) => {
+            if (scrubbing.current !== e.pointerId) return;
+            const target = e.currentTarget.valueAsNumber;
+            cancel();
+            seek(target);
+          }}
+          onPointerCancel={cancel}
+          onLostPointerCapture={cancel}
+          onChange={(e) =>
+            scrubbing.current !== null
+              ? setPreview(e.target.valueAsNumber)
+              : seek(e.target.valueAsNumber)
+          }
         />
       </div>
       <div className="line">
@@ -496,23 +537,43 @@ function Transport({ mini = false }: { mini?: boolean }) {
     </div>
   );
 }
+// A backward swipe always selects the preceding track, even after 3s.
+function useSwipeTrack() {
+  const { s, step } = ui();
+  return (direction: number) => {
+    if (direction < 0 && s.queue.length && s.currentIndex >= 0) {
+      getEngine().ensureContext();
+      s.jumpTo((s.currentIndex + s.queue.length - 1) % s.queue.length);
+    } else step(direction);
+  };
+}
 function Hero({ full = false }: { full?: boolean }) {
-  const { s, t, show, l } = ui();
+  const { s, t, show, l, modal } = ui();
+  const swipeTrack = useSwipeTrack();
+  const sleeve = useSleeve(t.id, swipeTrack);
   return (
     <section className="hero">
       <button
         className="record"
+        {...sleeve.handlers}
+        aria-description={l(
+          "Swipe left or right to change tracks",
+          "برای تغییر آهنگ کاور را به چپ یا راست بکش",
+        )}
         aria-label={
           full ? l("Minimize", "کوچک کردن") : l("Full screen", "تمام‌صفحه")
         }
         onClick={() => show(full ? undefined : "full")}
       >
-        <div className={"disc " + (s.isPlaying ? "spinning" : "")}>
+        <div className="sleeveLight" aria-hidden="true">
+          <Art track={t} />
+        </div>
+        <div className={"disc " + (s.isPlaying && !modal ? "spinning" : "")}>
           <div>
             <Art track={t} />
           </div>
         </div>
-        <div className="cover" key={t.id}>
+        <div className="cover" key={t.id} ref={sleeve.ref}>
           <Art track={t} />
           <span>
             <Maximize2 />
@@ -522,7 +583,18 @@ function Hero({ full = false }: { full?: boolean }) {
       <div className="player">
         <div className="line titleline">
           <span className="over">
-            <AudioLines size={18} />
+            <span
+              className={
+                "equalMark" + (s.isPlaying && !modal ? " sounding" : "")
+              }
+              aria-hidden="true"
+            >
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
             {l("Now playing", "در حال پخش")}
           </span>
           <div className="flex">
@@ -600,7 +672,10 @@ function Shelf({ items, title }: { items: Track[]; title: string }) {
     const el = row.current!;
     el.scrollBy({
       left: (fa ? -1 : 1) * dir * el.clientWidth * 0.8,
-      behavior: "smooth",
+      behavior:
+        document.documentElement.dataset.motion === "reduced"
+          ? "instant"
+          : "smooth",
     });
   }
   return (
@@ -758,7 +833,7 @@ function Option({
   );
 }
 function Collection() {
-  const { s, local, show, l } = ui();
+  const { s, local, show, l, go } = ui();
   const pl = s.playlists.find((p) => p.id === s.openPlaylistId);
   const list = s.view === "playlists",
     lib = s.view === "library",
@@ -777,6 +852,7 @@ function Collection() {
     : fromIds(s, pl && list ? pl.trackIds : s.favorites);
   const [query, filter] = useState("");
   useEffect(() => filter(""), [group, pl?.id]);
+  const filtered = query ? match(items, query) : items;
   const title = lib
     ? group || l("Library", "کتابخانه")
     : list
@@ -856,6 +932,7 @@ function Collection() {
               {(["songs", "albums", "artists"] as const).map((a, i) => (
                 <button
                   key={a}
+                  aria-pressed={tab === a}
                   className={tab === a ? "cta" : "glass"}
                   onClick={() => {
                     s.setLibraryTab(a);
@@ -875,15 +952,24 @@ function Collection() {
             </div>
           )}
           {lib && !local.length ? (
-            <Option
-              icon={FolderPlus}
-              text={l("Add your music", "افزودن موسیقی")}
-              sub={l(
-                "Choose files or a folder on this device.",
-                "فایل یا پوشه‌ای روی دستگاه انتخاب کنید.",
-              )}
-              action={() => show("add")}
-            />
+            <div className="emptyCollection">
+              <div className="sleeveStack" aria-hidden="true" dir="ltr">
+                {[1, 4, 0].map((i) => (
+                  <Art key={i} track={sampler[i]} />
+                ))}
+              </div>
+              <h3>{l("Start your library", "کتابخانه‌ات را بساز")}</h3>
+              <p>
+                {l(
+                  "Choose songs or a folder. Your music stays on this device.",
+                  "آهنگ یا پوشه را انتخاب کن. موسیقی‌ات روی همین دستگاه می‌ماند.",
+                )}
+              </p>
+              <button className="cta" onClick={() => show("add")}>
+                <FolderPlus size={19} />
+                {l("Choose music", "انتخاب موسیقی")}
+              </button>
+            </div>
           ) : lib && tab !== "songs" && !group ? (
             Array.from(groups).map(([name, arr]) => (
               <Option
@@ -908,11 +994,46 @@ function Collection() {
                     label={l("Play all", "پخش همه")}
                     cls="cta"
                     icon={Play}
-                    action={() => s.playContext(ids(match(items, query)))}
+                    action={() => {
+                      if (filtered.length) s.playContext(ids(filtered));
+                    }}
                   />
                 </div>
               )}
-              <List items={match(items, query)} />
+              {items.length === 0 && !lib ? (
+                <div className="emptyCollection">
+                  {list ? <ListMusic size={44} /> : <Heart size={43} />}
+                  <h3>
+                    {list
+                      ? l("Add the first track", "اولین آهنگ را اضافه کن")
+                      : l("Save your favorites", "آهنگ‌های محبوبت را ذخیره کن")}
+                  </h3>
+                  <p>
+                    {list
+                      ? l(
+                          "Use the track menu to add a song to this playlist.",
+                          "از منوی کنار آهنگ، آن را به این پلی‌لیست اضافه کن.",
+                        )
+                      : l(
+                          "Tap the heart beside a song to find it here.",
+                          "قلب کنار آهنگ را بزن تا اینجا پیدایش کنی.",
+                        )}
+                  </p>
+                  <button className="cta" onClick={() => go("home")}>
+                    <House size={18} />
+                    {l("Go to player", "رفتن به پخش‌کننده")}
+                  </button>
+                </div>
+              ) : query && !filtered.length ? (
+                <p role="status">
+                  {l(
+                    "No songs match your search.",
+                    "آهنگی با این نام پیدا نشد.",
+                  )}
+                </p>
+              ) : (
+                <List items={filtered} />
+              )}
             </>
           )}
         </>
@@ -1206,6 +1327,8 @@ function Immersive() {
   const { s, t, l, show } = ui();
   const [words, toggle] = useState(false);
   const [wave, pick] = useState(false);
+  const swipeTrack = useSwipeTrack();
+  const sleeve = useSleeve(t.id, swipeTrack, !words);
   return (
     <section className={"immersive " + (s.isPlaying ? "activeMusic" : "")}>
       <div className="backArt" key={t.id}>
@@ -1231,8 +1354,10 @@ function Immersive() {
           ) : (
             <>
               <div className="orbitGlow" />
-              <div className="portrait">
-                <Art track={t} />
+              <div className="portrait" {...sleeve.handlers}>
+                <div className="portraitImage" ref={sleeve.ref}>
+                  <Art track={t} />
+                </div>
               </div>
             </>
           )}
@@ -1951,7 +2076,7 @@ function Panel({ mode, a }: { mode: Modal; a: Track }) {
         return (
           <div className="about">
             <Logo />
-            <p>2.2.1</p>
+            <p>2.3.0</p>
             <p dir="ltr">Made By Benyamin Karimi</p>
             <p>
               {l(

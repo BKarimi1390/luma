@@ -1,22 +1,22 @@
 <p align="center"><img src="public/apple-touch-icon.png" width="92" alt="Luma"></p>
 
-# Luma 2.2.1
+# Luma 2.3.0
 
 Made By Benyamin Karimi
 
 لوما پخش‌کنندهٔ موسیقی آفلاین با رابط فارسی و انگلیسی است. فایل‌ها با انتخاب کاربر از دستگاه خوانده می‌شوند و کتابخانه روی همان دستگاه می‌ماند. لوما ۲۴ پوسته، پنج حالت نمایش موج صدا، اکولایزر و پشتیبانی از متن زمان‌بندی‌شدهٔ LRC دارد.
 
-## [دانلود لوما ۲.۲.۱](https://github.com/BKarimi1390/luma/releases/tag/v2.2.1)
+## [دانلود لوما ۲.۳.۰](https://github.com/BKarimi1390/luma/releases/tag/v2.3.0)
 
 | نسخه | دانلود |
 | --- | --- |
-| ویندوز ۶۴ بیتی | [اجرای مستقیم EXE](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma.exe) · [فایل ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Windows-x64.zip) |
-| اوبونتو و دبیان ۶۴ بیتی | [بستهٔ نصب DEB](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Linux-amd64.deb) |
-| لینوکس x64 | [برنامه و اسکریپت نصب ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Linux-x64.zip) |
-| اندروید ۸ به بالا | [بستهٔ آزمایشی APK](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Android.apk) |
-| مرورگر دسکتاپ | [نسخهٔ آفلاین ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Offline.zip) · [فایل HTML](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Offline.html) |
-| سورس کد | [دانلود سورس ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma-Source.zip) · [مشاهدهٔ کد در گیت‌هاب](https://github.com/BKarimi1390/luma/tree/v2.2.1) |
-| فایل‌های جانبی | [آیکون ویندوز](https://github.com/BKarimi1390/luma/releases/download/v2.2.1/Luma.ico) |
+| ویندوز ۶۴ بیتی | [اجرای مستقیم EXE](https://github.com/BKarimi1390/luma/releases/download/v2.3.0/Luma.exe) · [فایل ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.3.0/Luma-Windows-x64.zip) |
+| اوبونتو و دبیان ۶۴ بیتی | [بستهٔ نصب DEB](https://github.com/BKarimi1390/luma/releases/download/v2.3.0/Luma-Linux-amd64.deb) |
+| لینوکس x64 | [برنامه و اسکریپت نصب ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.3.0/Luma-Linux-x64.zip) |
+| اندروید ۸ به بالا | [بستهٔ آزمایشی APK](https://github.com/BKarimi1390/luma/releases/download/v2.3.0/Luma-Android.apk) |
+| مرورگر دسکتاپ | [نسخهٔ آفلاین ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.3.0/Luma-Offline.zip) · [فایل HTML](https://github.com/BKarimi1390/luma/releases/download/v2.3.0/Luma-Offline.html) |
+| سورس کد | [دانلود سورس ZIP](https://github.com/BKarimi1390/luma/releases/download/v2.3.0/Luma-Source.zip) · [مشاهدهٔ کد در گیت‌هاب](https://github.com/BKarimi1390/luma/tree/v2.3.0) |
+| فایل‌های جانبی | [آیکون ویندوز](https://github.com/BKarimi1390/luma/releases/download/v2.3.0/Luma.ico) |
 
 ![نمای پخش‌کنندهٔ لوما](website/site/desktop.webp)
 
@@ -56,6 +56,7 @@ python3 -m http.server 5321 --bind 127.0.0.1 --directory build/cpanel
 
 ```sh
 node tests/cpanel.cjs
+node tests/listening.cjs
 node tests/mobile-shell.cjs
 ENGINE=webkit node tests/mobile-shell.cjs
 ```
@@ -78,7 +79,7 @@ npm run manage
 
 - ویندوز x64 — فایل Luma.exe را مستقیم اجرا کنید. فایل امضای ناشر ندارد.
 - لینوکس x64 — برای دبیان و اوبونتو فایل Luma-Linux-amd64.deb را با نصب‌کنندهٔ سیستم باز کنید یا در پوشهٔ دانلود از دستور `sudo apt install ./Luma-Linux-amd64.deb` استفاده کنید. برای توزیع‌های دیگر پس از استخراج ZIP لینوکس از دستور `sh install-linux.sh` برای نصب در منوی برنامه‌ها استفاده کنید.
-- اندروید ۸ به بالا — APK آزمایشی به WebView به‌روز نیاز دارد. شناسهٔ نسخهٔ آزمایشی جدید متفاوت است و در کنار ۲.۲.۰ نصب می‌شود. برای حفظ اطلاعات قبلی نیازی به حذف آن ندارید. انتخاب موسیقی و تنظیمات را در نسخهٔ جدید تکرار کنید.
+- اندروید ۸ به بالا — APK آزمایشی به WebView به‌روز نیاز دارد. شناسهٔ نسخهٔ آزمایشی جدید متفاوت است و در کنار ۲.۲.۱ نصب می‌شود. برای حفظ اطلاعات قبلی نیازی به حذف آن ندارید. انتخاب موسیقی و تنظیمات را در نسخهٔ جدید تکرار کنید.
 - آیفون — نسخهٔ وب را با Safari از نشانی HTTPS باز کنید. از Share گزینهٔ Add to Home Screen را انتخاب کنید. از آیکون نصب‌شده برای اولین بار با اینترنت وارد برنامه شوید و تا نمایش Ready offline پایین صفحه صبر کنید. فایل‌ها را در همین نسخه از Files انتخاب کنید. نسخهٔ بومی iOS به ساخت و امضا در Xcode نیاز دارد.
 
 روی دسکتاپ برنامه موتور مرورگر سیستم را برای رابط کاربری استفاده می‌کند و همهٔ فایل‌های لازم داخل اجراکننده قرار دارند. مرورگرهای خانوادهٔ Chromium برای حالت پنجره‌ای و اتصال پوشه مناسب هستند. نسخهٔ محلی روی 127.0.0.1 و پورت 48937 کار می‌کند. اگر باز کردن خودکار پنجره انجام نشد، پس از اجرای برنامه به http://127.0.0.1:48937/ بروید. پس از بستن همهٔ پنجره‌ها سرویس محلی در حدود پنج دقیقه خاتمه می‌یابد.
@@ -136,6 +137,10 @@ URL=http://127.0.0.1:3000/ node tests/touch-folders.cjs
 پس از ساخت سه فایل نصبی در `website/downloads`، آزمون پنل را با `node tests/site.cjs` اجرا کنید. این آزمون از پوشهٔ موقت استفاده می‌کند. برای ساخت پلتفرم‌ها راهنمای native/README.md را ببینید. این نسخه از React و Vite و موتور صوت و پایگاه IndexedDB پروژهٔ اولیه استفاده می‌کند. رابط و تنظیمات دوباره طراحی شده‌اند و تمام کنترل‌های تخصصی قبلی عیناً منتقل نشده‌اند.
 
 Made with ❤️ By Benyamin Karimi
+
+## تغییرات نسخهٔ ۲.۳.۰
+
+روی کاور در صفحهٔ پخش یا نمای تمام‌صفحه به چپ و راست بکشید تا بین آهنگ‌ها جابه‌جا شوید. برای انتخاب زمان، روی موج بکشید و در نقطهٔ دلخواه رها کنید. گزینهٔ کاهش حرکت در تنظیمات روی انیمیشن کاور هم اعمال می‌شود. انیمیشن با [GSAP](https://gsap.com/standard-license/) در بستهٔ محلی اجرا می‌شود. برای شنیدن قطعهٔ Afterglow در سایت، دکمهٔ پخش نمونه را بزنید.
 
 ## تغییرات نسخهٔ ۲.۲.۱
 

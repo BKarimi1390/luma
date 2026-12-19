@@ -1,7 +1,7 @@
 {
   "name": "luma-ios",
   "private": true,
-  "version": "2.2.1",
+  "version": "2.3.0",
   "scripts": {
     "sync": "cap sync ios",
     "open": "cap open ios"

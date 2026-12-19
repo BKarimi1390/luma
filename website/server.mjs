@@ -29,7 +29,7 @@ const releases = Object.entries(platforms)
   .filter(Boolean)
 let config = existsSync(state)
   ? JSON.parse(readFileSync(state, 'utf8'))
-  : { version: '2.2.1', notice: '', enabled: Object.keys(platforms) }
+  : { version: '2.3.0', notice: '', enabled: Object.keys(platforms) }
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.webp': 'image/webp',

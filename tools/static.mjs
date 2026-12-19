@@ -36,6 +36,7 @@ cpSync('dist', root, {
 for (const name of ['site', 'downloads']) mkdirSync(join(root, name))
 for (const name of [
   'style.css',
+  'preview.js',
   'desktop.webp',
   'mobile.webp',
   'fa.woff2',
@@ -119,7 +120,7 @@ const labels = {
   ],
   Android: [
     'اندروید',
-    'اندروید ۸ به بالا. این نسخهٔ آزمایشی کنار نسخهٔ ۲.۲.۰ نصب می‌شود و کتابخانهٔ جداگانه دارد.',
+    'اندروید ۸ به بالا. این نسخهٔ آزمایشی کنار نسخهٔ ۲.۲.۱ نصب می‌شود و کتابخانهٔ جداگانه دارد.',
   ],
 }
 const cards = releases
@@ -136,6 +137,14 @@ page = page
   .replace(
     'src="/favicon.svg"',
     'src="' + inline('public/favicon.svg', 'image/svg+xml') + '"',
+  )
+  .replace(
+    'src="/sessions/0.webp"',
+    'src="' + inline('public/sessions/0.webp', 'image/webp') + '"',
+  )
+  .replace(
+    '<script src="preview.js"></script>',
+    () => '<script>' + get('website/site/preview.js') + '</script>',
   )
   .replace(
     'src="desktop.webp"',
@@ -189,15 +198,18 @@ if (!hosted) {
     .replaceAll('href="/"', 'href="/app/index.html"')
     .replace('href="./"', 'href="/index.html"')
   // Some Home Screen bookmarks reopen the saved URL instead of start_url.
-  const home = page.replaceAll('href="/', 'href="./').replace(
-    '<head>',
-    `<head><script>
+  const home = page
+    .replace('src="/sessions/0.mp3"', 'src="./sessions/0.mp3"')
+    .replaceAll('href="/', 'href="./')
+    .replace(
+      '<head>',
+      `<head><script>
     if (!location.search && !location.hash &&
         (navigator.standalone || matchMedia('(display-mode: standalone)').matches)) {
       location.replace('./app/index.html')
     }
     </script>`,
-  )
+    )
   write('index.html', home)
   write(
     'downloads/.htaccess',
@@ -216,7 +228,11 @@ if (!hosted) {
 }
 write(
   'site/index.html',
-  hosted ? page : page.replaceAll('href="/', 'href="../'),
+  hosted
+    ? page
+    : page
+        .replace('src="/sessions/0.mp3"', 'src="../sessions/0.mp3"')
+        .replaceAll('href="/', 'href="../'),
 )
 const files = []
 for (const n of readdirSync(root, { recursive: true, withFileTypes: true })) {

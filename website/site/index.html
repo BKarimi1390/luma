@@ -55,32 +55,56 @@
     </header>
     <main>
       <section class="intro">
-        <span class="tag" dir="ltr"
-          >LUMA &nbsp; / &nbsp; OFFLINE MUSIC PLAYER</span
-        >
-        <h1>موسیقی تو، <em>حتی آفلاین</em></h1>
-        <p>
-          آهنگ‌های MP3 را از دستگاهت انتخاب کن، پلی‌لیست بساز و متن آهنگ را
-          هم‌زمان با صدا دنبال کن.
-        </p>
-        <div class="buttons">
-          <a class="button" href="#download">دانلود لوما</a
-          ><a class="button ghost" href="/">امتحان در مرورگر</a>
+        <div class="introText">
+          <div class="tag" dir="ltr"><span></span>LUMA &nbsp; / &nbsp; OFFLINE PLAYER</div>
+          <h1>موسیقی تو،<br><em>حتی آفلاین</em></h1>
+          <p>آهنگ‌هایت را از گوشی یا کامپیوتر انتخاب کن. بدون حساب کاربری گوش بده و متن آهنگ را هم‌زمان با صدا دنبال کن.</p>
+          <div class="buttons">
+            <a class="button" href="#download">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>دانلود لوما</a>
+            <a class="button ghost" href="/">امتحان در مرورگر</a>
+          </div>
         </div>
+        <div class="audition" dir="ltr">
+          <svg class="contours" viewBox="0 0 900 600" aria-hidden="true" fill="none" stroke-width="1">
+            <defs><linearGradient id="tide"><stop stop-color="#f8a985"/><stop offset="1" stop-color="#b497ff"/></linearGradient></defs>
+            <g stroke="url(#tide)"></g>
+          </svg>
+          <div class="pressing" aria-hidden="true">
+            <div class="vinyl"><span></span></div>
+            <div class="jacket">
+              <img src="/sessions/0.webp" width="1254" height="1254" alt="">
+              <div><small>LUMA SESSIONS &nbsp; / &nbsp; 01</small><strong>Afterglow</strong></div>
+            </div>
+          </div>
+          <div class="listen">
+            <button type="button" aria-label="پخش نمونهٔ Afterglow" id="samplePlay">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="start" d="M7 4 Q7 2 9 3 L21 11 Q22.5 12 21 13 L9 21 Q7 22 7 20Z"/><path class="stop" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+            </button>
+            <div class="sampleTrack">
+              <div class="sampleLabel"><b>Afterglow</b><time id="sampleTime">0:00 / 2:01</time></div>
+              <div class="sampleBars"><i style="height:48%"></i><i style="height:42%"></i><i style="height:53%"></i><i style="height:48%"></i><i style="height:50%"></i><i style="height:52%"></i><i style="height:82%"></i><i style="height:57%"></i><i style="height:72%"></i><i style="height:71%"></i><i style="height:71%"></i><i style="height:71%"></i><i style="height:71%"></i><i style="height:60%"></i><i style="height:63%"></i><i style="height:62%"></i><i style="height:91%"></i><i style="height:89%"></i><i style="height:68%"></i><i style="height:79%"></i><i style="height:66%"></i><i style="height:75%"></i><i style="height:49%"></i><i style="height:75%"></i><i style="height:72%"></i><i style="height:72%"></i><i style="height:54%"></i><i style="height:100%"></i><i style="height:86%"></i><i style="height:67%"></i><i style="height:61%"></i><i style="height:81%"></i><i style="height:79%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:61%"></i><i style="height:56%"></i><i style="height:89%"></i><i style="height:79%"></i><i style="height:69%"></i><i style="height:48%"></i><i style="height:83%"></i><i style="height:79%"></i><i style="height:86%"></i><i style="height:59%"></i><i style="height:72%"></i><i style="height:74%"></i><i style="height:76%"></i><i style="height:61%"></i><i style="height:59%"></i><i style="height:39%"></i><i style="height:43%"></i><i style="height:46%"></i><i style="height:18%"></i><i style="height:6%"></i><input aria-label="زمان پخش نمونه" type="range" min="0" max="121" step="0.1" value="0"></div>
+            </div>
+          </div>
+          <audio id="sample" preload="none" src="/sessions/0.mp3"></audio>
+          <span id="sampleError" dir="rtl" role="status"></span>
+        </div>
+      </section>
+      <section class="tour" aria-label="نمای برنامه">
         <div class="showcase">
           <img
-            class="screen"
+            class="screen" width="1440" height="940"
             src="desktop.webp"
             alt="صفحهٔ پخش لوما در دسکتاپ"
           /><img
-            class="phone"
+            class="phone" width="390" height="844"
             src="mobile.webp"
             alt="داک شیشه‌ای لوما روی موبایل"
           />
         </div>
       </section>
       <section id="features">
-        <h2>از اولین ضرب تا آخرین سطر</h2>
+        <h2>درون لوما</h2>
         <div class="grid">
           <article>
             <h3>کتابخانهٔ محلی</h3>
@@ -221,6 +245,7 @@
         GitHub · BKarimi1390 <span aria-hidden="true">↗</span>
       </a>
     </footer>
+    <script src="preview.js"></script>
     <script src="releases.js"></script>
   </body>
 </html>

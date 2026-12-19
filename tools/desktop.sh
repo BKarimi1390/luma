@@ -42,7 +42,7 @@ Categories=AudioVideo;Audio;Player;
 DESKTOP
 cat > "$pkg/DEBIAN/control" <<'DEB'
 Package: luma-player
-Version: 2.2.1
+Version: 2.3.0
 Architecture: amd64
 Section: sound
 Priority: optional
