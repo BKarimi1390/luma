@@ -70,23 +70,33 @@
             <defs><linearGradient id="tide"><stop stop-color="#f8a985"/><stop offset="1" stop-color="#b497ff"/></linearGradient></defs>
             <g stroke="url(#tide)"></g>
           </svg>
-          <div class="pressing" aria-hidden="true">
-            <div class="vinyl"><span></span></div>
-            <div class="jacket">
+          <div class="stage">
+          <button type="button" class="pressing" aria-label="مکث صفحهٔ موسیقی">
+            <span class="aura" aria-hidden="true"></span>
+            <span class="vinyl" aria-hidden="true"><span class="grooves"><span class="label">LUMA<small>01 · A</small></span></span></span>
+            <span class="jacket">
               <img src="/sessions/0.webp" width="1254" height="1254" alt="">
-              <div><small>LUMA SESSIONS &nbsp; / &nbsp; 01</small><strong>Afterglow</strong></div>
-            </div>
+              <span class="print"><small>LUMA SESSIONS &nbsp; / &nbsp; 01</small><strong>Afterglow</strong></span>
+            </span>
+          </button>
           </div>
           <div class="listen">
             <button type="button" aria-label="پخش نمونهٔ Afterglow" id="samplePlay">
               <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="start" d="M7 4 Q7 2 9 3 L21 11 Q22.5 12 21 13 L9 21 Q7 22 7 20Z"/><path class="stop" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
             </button>
             <div class="sampleTrack">
-              <div class="sampleLabel"><b>Afterglow</b><time id="sampleTime">0:00 / 2:01</time></div>
+              <div class="sampleLabel"><b>Afterglow <span class="meter" aria-hidden="true"><s></s><s></s><s></s><s></s></span></b><time id="sampleTime">0:00 / 2:01</time></div>
               <div class="sampleBars"><i style="height:48%"></i><i style="height:42%"></i><i style="height:53%"></i><i style="height:48%"></i><i style="height:50%"></i><i style="height:52%"></i><i style="height:82%"></i><i style="height:57%"></i><i style="height:72%"></i><i style="height:71%"></i><i style="height:71%"></i><i style="height:71%"></i><i style="height:71%"></i><i style="height:60%"></i><i style="height:63%"></i><i style="height:62%"></i><i style="height:91%"></i><i style="height:89%"></i><i style="height:68%"></i><i style="height:79%"></i><i style="height:66%"></i><i style="height:75%"></i><i style="height:49%"></i><i style="height:75%"></i><i style="height:72%"></i><i style="height:72%"></i><i style="height:54%"></i><i style="height:100%"></i><i style="height:86%"></i><i style="height:67%"></i><i style="height:61%"></i><i style="height:81%"></i><i style="height:79%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:61%"></i><i style="height:56%"></i><i style="height:89%"></i><i style="height:79%"></i><i style="height:69%"></i><i style="height:48%"></i><i style="height:83%"></i><i style="height:79%"></i><i style="height:86%"></i><i style="height:59%"></i><i style="height:72%"></i><i style="height:74%"></i><i style="height:76%"></i><i style="height:61%"></i><i style="height:59%"></i><i style="height:39%"></i><i style="height:43%"></i><i style="height:46%"></i><i style="height:18%"></i><i style="height:6%"></i><input aria-label="زمان پخش نمونه" type="range" min="0" max="121" step="0.1" value="0"></div>
             </div>
+            <button type="button" id="sound" aria-label="فعال کردن صدا">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+                <path class="silent" d="m16 10 5 5m0-5-5 5"/>
+                <path class="audible" d="M16 8q3.5 4 0 8m3-11q6 7 0 14"/>
+              </svg>
+            </button>
           </div>
-          <audio id="sample" preload="none" src="/sessions/0.mp3"></audio>
+          <audio id="sample" preload="metadata" loop src="/sessions/0.mp3"></audio>
           <span id="sampleError" dir="rtl" role="status"></span>
         </div>
       </section>
@@ -220,7 +230,7 @@
       </section>
     </main>
     <footer>
-      <span dir="ltr">Made with ❤️ By Benyamin Karimi</span
+      <span dir="ltr">Made with <span class="heart">❤️</span> By Benyamin Karimi</span
       ><a
         class="profile"
         dir="ltr"
